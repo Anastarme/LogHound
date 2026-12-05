@@ -1,9 +1,8 @@
-﻿namespace LogHound.Tests;
+﻿using LogHound.Core;
 
-public class UnitTest1
+namespace LogHound.Tests
 {
-    [Fact]
-    public void Test1()
+    public class UnitTest1
     {
 
     }
