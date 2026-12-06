@@ -1,17 +1,9 @@
-﻿<<<<<<< HEAD
-﻿using LogHound.Core;
-
-namespace LogHound.Tests
-{
-    public class UnitTest1
-=======
 ﻿using Xunit;
 using LogHound.Core;
 
 namespace LogHound.Tests
 {
     public class LogParserTests
->>>>>>> origin/log-parser-tests
     {
         // Проверка корректных строк
         [Theory]
