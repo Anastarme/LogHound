@@ -5,6 +5,7 @@ using LogHound.Core;
 
 int threshold = 5;
 int window = 60;
+string reportPath = null;
 
 HashSet<int> codes = new HashSet<int>();
 codes.Add(401);
@@ -51,6 +52,10 @@ for (int i = 1; i < args.Length; i++) {
         }
         i++;
     }
+    else if (args[i] == "--report") {
+        reportPath = args[i + 1];
+        i++;
+    }
 }
 
 if (threshold < 1) {
@@ -82,4 +87,31 @@ foreach (Finding finding in findings) {
         ", первый запрос: " + finding.First +
         ", последний запрос: " + finding.Last);
 }
+
+if (reportPath != null) {
+    try {
+        using (StreamWriter writer = new StreamWriter(reportPath)) {
+            writer.WriteLine("ip,count,first,last");
+
+            foreach (Finding finding in findings) {
+                writer.WriteLine(
+                    "\"" + finding.Ip + "\"," +
+                    finding.Count + "," +
+                    "\"" + finding.First.ToString("O") + "\"," +
+                    "\"" + finding.Last.ToString("O") + "\"");
+            }
+        }
+
+        Console.WriteLine("Отчет сохранен: " + reportPath);
+    }
+    catch (IOException ex) {
+        Console.WriteLine("Ошибка записи отчета: " + ex.Message);
+        return 1;
+    }
+    catch (UnauthorizedAccessException ex) {
+        Console.WriteLine("Нет доступа к файлу отчета: " + ex.Message);
+        return 1;
+    }
+}
+
 return 0;
